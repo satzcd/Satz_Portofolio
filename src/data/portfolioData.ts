@@ -189,12 +189,12 @@ export const STACK_GROUPS: StackGroup[] = [
   {
     id: 'backend',
     label: 'BACKEND & FRAMEWORKS',
-    items: ['PHP', 'Laravel', 'Node.js', 'Express.js', 'Python', 'Flask'],
+    items: ['PHP', 'Laravel 12', 'Node.js', 'Express.js', 'Python', 'Flask'],
   },
   {
     id: 'frontend',
     label: 'FRONTEND',
-    items: ['React', 'JavaScript'],
+    items: ['Blade', 'Tailwind CSS 4', 'Alpine.js', 'React', 'JavaScript'],
   },
   {
     id: 'databases',
@@ -204,7 +204,7 @@ export const STACK_GROUPS: StackGroup[] = [
   {
     id: 'devops',
     label: 'DEVOPS & TOOLING',
-    items: ['Docker Compose', 'Git'],
+    items: ['Vite', 'Docker', 'Docker Compose', 'Git'],
   },
 ];
 
@@ -213,9 +213,9 @@ export const CAPABILITIES: CapabilityItem[] = [
     id: 'backend-dev',
     title: 'Backend Development',
     description:
-      'Maintainable server-side business logic, authentication guards, and background job queues built with Laravel, Express.js, and Flask.',
+      'Maintainable server-side business logic, routing, authentication, and Eloquent ORM services built with Laravel 12, Express.js, and Flask.',
     icon: 'dns',
-    relatedStack: ['PHP', 'Laravel', 'Node.js', 'Express.js', 'Python', 'Flask'],
+    relatedStack: ['PHP', 'Laravel 12', 'Node.js', 'Express.js', 'Python', 'Flask'],
   },
   {
     id: 'rest-api',
@@ -223,7 +223,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     description:
       'Designing and consuming third-party payment, media, and identity APIs with idempotent retries and clear payload contracts.',
     icon: 'sync_alt',
-    relatedStack: ['Laravel', 'Express.js', 'Node.js', 'Flask'],
+    relatedStack: ['Laravel 12', 'Express.js', 'Node.js', 'Flask'],
   },
   {
     id: 'microservices',
@@ -231,7 +231,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     description:
       'Decoupling domain boundaries into independent containerized services with explicit service contracts and isolated data stores.',
     icon: 'hub',
-    relatedStack: ['Docker Compose', 'Node.js', 'Laravel', 'PostgreSQL'],
+    relatedStack: ['Docker', 'Docker Compose', 'Node.js', 'Laravel 12', 'PostgreSQL'],
   },
   {
     id: 'database-design',
@@ -245,17 +245,17 @@ export const CAPABILITIES: CapabilityItem[] = [
     id: 'full-stack',
     title: 'Full Stack Development',
     description:
-      'Connecting backend APIs to responsive React and JavaScript interfaces with accessible states and clean client-side routing.',
+      'Building responsive Blade + Tailwind CSS 4 + Alpine.js interfaces and React applications bundled with Vite.',
     icon: 'layers',
-    relatedStack: ['React', 'JavaScript', 'Laravel', 'Express.js'],
+    relatedStack: ['Blade', 'Tailwind CSS 4', 'Alpine.js', 'React', 'JavaScript', 'Vite', 'Laravel 12'],
   },
   {
     id: 'automation',
     title: 'Automation',
     description:
-      'Python and shell scripting for data synchronization, scheduled reporting jobs, and reproducible Docker Compose environments.',
+      'Python and shell scripting for data synchronization, scheduled reporting jobs, and reproducible Docker environments.',
     icon: 'terminal',
-    relatedStack: ['Python', 'Docker Compose', 'Git'],
+    relatedStack: ['Python', 'Docker', 'Docker Compose', 'Vite', 'Git'],
   },
 ];
 
