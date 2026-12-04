@@ -1,3 +1,11 @@
+@props(['profile' => null, 'stackGroups' => collect()])
+
+@php
+    $stackNames = collect($stackGroups)
+        ->flatMap(fn ($group) => $group['items']->pluck('name'))
+        ->implode(', ');
+@endphp
+
 <div
     x-data="{ open: false }"
     x-show="open"
@@ -20,8 +28,12 @@
         <div class="flex items-start justify-between gap-4 border-b border-dark-outline-variant pb-4">
             <div>
                 <span class="font-mono text-mono-sm text-dark-primary">CURRICULUM VITAE</span>
-                <h2 id="cv-modal-title" class="font-headline text-headline-md text-dark-on-surface">Satria Armanda Lubis</h2>
-                <p class="font-body text-body-md text-dark-on-surface-variant">Backend Developer · Web Developer · API Integration</p>
+                <h2 id="cv-modal-title" class="font-headline text-headline-md text-dark-on-surface">
+                    {{ $profile?->full_name ?? 'Satria Armanda Lubis' }}
+                </h2>
+                <p class="font-body text-body-md text-dark-on-surface-variant">
+                    {{ $profile?->role_tags ?? 'Backend Developer · Web Developer · API Integration' }}
+                </p>
             </div>
             <button
                 type="button"
@@ -36,19 +48,30 @@
         <div class="flex flex-col gap-4 font-body text-body-md text-dark-on-surface-variant">
             <div>
                 <h3 class="font-body text-title-md text-dark-on-surface mb-1">Education</h3>
-                <p>D3 Information Systems — Politeknik Negeri Padang</p>
+                <p>{{ $profile?->education_summary ?? 'D3 Information Systems — Politeknik Negeri Padang' }}</p>
             </div>
             <div>
                 <h3 class="font-body text-title-md text-dark-on-surface mb-1">Core Stack</h3>
-                <p>PHP, Laravel, Node.js, Express.js, Python, Flask, React, JavaScript, MySQL, PostgreSQL, MongoDB, Docker Compose, Git</p>
+                <p>{{ $stackNames ?: 'PHP, Laravel, Node.js, Express.js, Python, Flask, React, JavaScript, MySQL, PostgreSQL, MongoDB, Docker Compose, Git' }}</p>
             </div>
             <div>
                 <h3 class="font-body text-title-md text-dark-on-surface mb-1">Direct Contact</h3>
-                <p class="font-mono text-mono-sm text-dark-primary">satria.armanda@dev.id · github.com/satriaarmanda</p>
+                <p class="font-mono text-mono-sm text-dark-primary">
+                    {{ $profile?->email ?? 'satria.armanda@dev.id' }}{{ $profile?->github_display ? ' · '.$profile->github_display : '' }}
+                </p>
             </div>
         </div>
 
-        <div class="flex justify-end gap-3 pt-2 border-t border-dark-outline-variant">
+        <div class="flex flex-wrap justify-end gap-3 pt-2 border-t border-dark-outline-variant">
+            @if ($profile?->has_cv)
+                <a
+                    href="{{ route('portfolio.cv.download') }}"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-label-lg hover:border-dark-primary"
+                >
+                    <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">download</span>
+                    <span>Download PDF CV</span>
+                </a>
+            @endif
             <button
                 type="button"
                 @click="open = false"

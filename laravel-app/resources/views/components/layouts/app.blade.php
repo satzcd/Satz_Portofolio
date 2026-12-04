@@ -1,15 +1,21 @@
 @props([
-    'title' => 'Satria Armanda Lubis — Backend & Web Developer',
-    'description' => 'Portfolio of Satria Armanda Lubis, Backend Developer, Web Developer, and API Integration engineer.',
+    'profile' => null,
+    'title' => null,
+    'description' => null,
 ])
+
+@php
+    $pageTitle = $title ?? (($profile?->full_name ?? 'Satria Armanda Lubis').' — Backend & Web Developer');
+    $pageDescription = $description ?? ($profile?->bio ?? 'Portfolio of Satria Armanda Lubis, Backend Developer, Web Developer, and API Integration engineer.');
+@endphp
 
 <!DOCTYPE html>
 <html lang="en" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title }}</title>
-    <meta name="description" content="{{ $description }}">
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDescription }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,15 +26,15 @@
 </head>
 <body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
     <div class="min-h-screen flex flex-col">
-        <x-navbar />
+        <x-navbar :profile="$profile" />
 
         <main id="top" class="flex-1">
             {{ $slot }}
         </main>
 
-        <x-footer />
+        <x-footer :profile="$profile" />
     </div>
 
-    <x-cv-modal />
+    <x-cv-modal :profile="$profile" :stack-groups="$attributes->get('stackGroups', collect())" />
 </body>
 </html>
