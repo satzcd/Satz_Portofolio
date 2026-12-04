@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { PORTFOLIO_PROFILE } from '../data/portfolioData';
 
 export function ContactSection() {
   const [copiedField, setCopiedField] = useState<'email' | 'whatsapp' | null>(null);
+  const reduceMotion = useReducedMotion();
 
   const handleCopy = async (value: string, field: 'email' | 'whatsapp') => {
     try {
@@ -26,7 +28,7 @@ export function ContactSection() {
         <div className="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 flex flex-col gap-4">
             <span className="font-mono text-mono-sm text-dark-primary">COLLABORATION</span>
-            <h2 className="font-headline text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+            <h2 data-word-reveal className="font-headline text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
               Let&rsquo;s build reliable software together.
             </h2>
             <p className="font-body text-body-lg text-dark-on-surface-variant text-pretty max-w-prose">
@@ -34,19 +36,29 @@ export function ContactSection() {
               web product collaborations.
             </p>
             <div className="pt-2">
-              <a
+              <motion.a
                 href={`mailto:${PORTFOLIO_PROFILE.email}`}
+                whileHover={reduceMotion ? undefined : { scale: 1.035, y: -2 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 24 }}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-dark-primary text-dark-on-primary font-body text-label-lg whitespace-nowrap shrink-0 transition-colors duration-150 ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary"
               >
                 <span>Start a Conversation</span>
                 <Mail className="w-4 h-4" aria-hidden="true" />
-              </a>
+              </motion.a>
             </div>
           </div>
 
           <div className="lg:col-span-6 flex flex-col gap-4">
             {/* Email Card */}
-            <div className="p-5 rounded-lg bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between gap-4 transition-colors duration-150 ease-state-change hover:bg-dark-surface-container-high hover:border-dark-primary">
+            <motion.div
+              whileInView={{ opacity: 1, y: 0 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              viewport={{ once: true, amount: 0.3 }}
+              whileHover={reduceMotion ? undefined : { y: -4, scale: 1.01 }}
+              transition={{ duration: reduceMotion ? 0 : 0.4 }}
+              className="p-5 rounded-lg bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between gap-4 transition-colors duration-150 ease-state-change hover:bg-dark-surface-container-high hover:border-dark-primary"
+            >
               <a
                 href={`mailto:${PORTFOLIO_PROFILE.email}`}
                 className="flex-1 flex flex-col gap-1 min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary rounded-sm"
@@ -77,13 +89,18 @@ export function ContactSection() {
                   <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
                 </a>
               </div>
-            </div>
+            </motion.div>
 
             {/* GitHub Card */}
-            <a
+            <motion.a
               href={PORTFOLIO_PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              whileHover={reduceMotion ? undefined : { y: -4, scale: 1.01 }}
+              transition={{ duration: reduceMotion ? 0 : 0.4 }}
               className="p-5 rounded-lg bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between gap-4 transition-colors duration-150 ease-state-change hover:bg-dark-surface-container-high hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary"
             >
               <div className="flex flex-col gap-1 min-w-0">
@@ -93,10 +110,17 @@ export function ContactSection() {
                 </p>
               </div>
               <ArrowUpRight className="w-5 h-5 text-dark-primary shrink-0" aria-hidden="true" />
-            </a>
+            </motion.a>
 
             {/* WhatsApp Card */}
-            <div className="p-5 rounded-lg bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between gap-4 transition-colors duration-150 ease-state-change hover:bg-dark-surface-container-high hover:border-dark-primary">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              whileHover={reduceMotion ? undefined : { y: -4, scale: 1.01 }}
+              transition={{ duration: reduceMotion ? 0 : 0.4 }}
+              className="p-5 rounded-lg bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between gap-4 transition-colors duration-150 ease-state-change hover:bg-dark-surface-container-high hover:border-dark-primary"
+            >
               <a
                 href={PORTFOLIO_PROFILE.whatsappUrl}
                 target="_blank"
@@ -131,7 +155,7 @@ export function ContactSection() {
                   <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
                 </a>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

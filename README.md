@@ -5,6 +5,8 @@ Repositori ini berisi dua aplikasi yang dapat dijalankan secara terpisah:
 - **Frontend React** di folder utama, dibuat dengan React, TypeScript, dan Vite.
 - **Aplikasi portofolio dan CMS** di [`laravel-app/`](./laravel-app/), dibuat dengan Laravel 12, Blade, Tailwind CSS, Alpine.js, dan MySQL.
 
+Kedua tampilan menggunakan GSAP/ScrollTrigger untuk animasi judul saat discroll, Motion untuk animasi kartu dan tombol, serta Lenis untuk smooth scrolling.
+
 ## Persyaratan
 
 - Git
@@ -54,6 +56,8 @@ npm run build
 
 Migrasi membuat tabel aplikasi, sesi, dan cache database.
 
+Thumbnail proyek di admin dapat berupa gambar JPG/PNG/WebP hingga 4MB atau video MP4/WebM hingga 20MB. Video diputar otomatis tanpa suara dan berulang.
+
 ### Jalankan server lokal
 
 Buka dua terminal PowerShell baru dari folder utama repositori. Jalankan perintah berikut di masing-masing terminal:
@@ -94,6 +98,8 @@ Vite akan menampilkan alamat localhost di terminal. Pemeriksaan tipe dan build p
 npm run lint
 npm run build
 ```
+
+Untuk mengganti mockup React dengan video preview, letakkan video di `public/`, salin `.env.example` menjadi `.env`, lalu isi `VITE_ECOMMERCE_PREVIEW_VIDEO` atau `VITE_MOVIE_PREVIEW_VIDEO` dengan path lokal seperti `/videos/demo.mp4`. Restart Vite setelah mengubah `.env`.
 
 ## Catatan
 

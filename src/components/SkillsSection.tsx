@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowLeftRight,
   Database,
@@ -30,6 +31,7 @@ function renderCapabilityIcon(icon: CapabilityItem['icon']) {
 
 export function SkillsSection() {
   const [selectedTech, setSelectedTech] = useState<string | null>(null);
+  const reduceMotion = useReducedMotion();
 
   return (
     <section
@@ -44,7 +46,7 @@ export function SkillsSection() {
               <span className="font-mono text-mono-sm text-dark-primary">
                 TECHNICAL INVENTORY
               </span>
-              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+              <h2 data-word-reveal className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
                 Technology Stack
               </h2>
             </div>
@@ -59,10 +61,15 @@ export function SkillsSection() {
             )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {STACK_GROUPS.map((group) => (
-              <div
+              <motion.div
                 key={group.id}
+                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                whileHover={reduceMotion ? undefined : { y: -5, scale: 1.01 }}
+                transition={{ duration: reduceMotion ? 0 : 0.5 }}
                 className="h-full p-6 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-4"
               >
                 <span className="font-mono text-mono-sm text-dark-primary">
@@ -88,9 +95,9 @@ export function SkillsSection() {
                     );
                   })}
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
 
         {/* 6. Core Capabilities */}
@@ -99,7 +106,7 @@ export function SkillsSection() {
             <span className="font-mono text-mono-sm text-dark-primary">
               ENGINEERING FOCUS
             </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+            <h2 data-word-reveal className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
               Core Capabilities
             </h2>
           </div>
@@ -109,8 +116,13 @@ export function SkillsSection() {
               const isHighlighted =
                 selectedTech === null || cap.relatedStack.includes(selectedTech);
               return (
-                <article
+                <motion.article
                   key={cap.id}
+                  initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  whileHover={reduceMotion ? undefined : { y: -5, scale: 1.01 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.5 }}
                   className={`h-full p-6 rounded-lg bg-dark-surface-container-low border flex flex-col gap-3 transition-opacity duration-150 ${
                     selectedTech !== null && isHighlighted
                       ? 'border-dark-primary opacity-100'
@@ -128,7 +140,7 @@ export function SkillsSection() {
                   <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
                     {cap.description}
                   </p>
-                </article>
+                </motion.article>
               );
             })}
           </div>

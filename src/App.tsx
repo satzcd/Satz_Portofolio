@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { HighlightsStrip } from './components/HighlightsStrip';
@@ -8,9 +8,12 @@ import { CredentialsSection } from './components/CredentialsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { CvModal } from './components/CvModal';
+import { initializeScrollEffects } from './scrollEffects';
 
 export function App() {
   const [cvModalOpen, setCvModalOpen] = useState(false);
+
+  useEffect(() => initializeScrollEffects(), []);
 
   return (
     <div className="min-h-screen flex flex-col bg-dark-surface text-dark-on-surface">

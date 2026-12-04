@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   Bookmark,
@@ -13,6 +14,7 @@ import {
   INITIAL_ORDERS,
   MOVIE_CATALOG,
   OrderRecord,
+  PROJECT_PREVIEW_VIDEOS,
 } from '../data/portfolioData';
 
 export function ProjectsSection() {
@@ -29,6 +31,7 @@ export function ProjectsSection() {
     MOVIE_CATALOG.filter((m) => m.initialSaved).map((m) => m.id)
   );
   const [inspectedMovieId, setInspectedMovieId] = useState<string | null>(null);
+  const reduceMotion = useReducedMotion();
 
   const selectedService = ECOMMERCE_SERVICES.find((s) => s.id === selectedServiceId) ?? null;
   const selectedOrder = orders.find((o) => o.id === selectedOrderId) ?? null;
@@ -80,7 +83,7 @@ export function ProjectsSection() {
           <span className="font-mono text-mono-sm text-dark-primary">
             SELECTED CASE STUDIES
           </span>
-          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+          <h2 data-word-reveal className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
             Production Systems &amp; Applications
           </h2>
         </div>
@@ -90,7 +93,14 @@ export function ProjectsSection() {
       </div>
 
       {/* Case Study 1: Enterprise E-Commerce Platform */}
-      <article className="p-6 md:p-8 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant transition-colors duration-150 ease-state-change hover:border-dark-primary">
+      <motion.article
+        initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        whileHover={reduceMotion ? undefined : { y: -6, scale: 1.005 }}
+        transition={{ duration: reduceMotion ? 0 : 0.55, ease: 'easeOut' }}
+        className="p-6 md:p-8 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant transition-colors duration-150 ease-state-change hover:border-dark-primary"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 flex flex-col gap-5">
             <header className="flex flex-col gap-2">
@@ -172,6 +182,20 @@ export function ProjectsSection() {
 
           {/* Software Dashboard Mockup: Enterprise E-Commerce Console */}
           <div className="lg:col-span-7">
+            {PROJECT_PREVIEW_VIDEOS.ecommerce ? (
+              <div className="aspect-video rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden">
+                <video
+                  src={PROJECT_PREVIEW_VIDEOS.ecommerce}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label="Enterprise E-Commerce Platform preview"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ) : (
             <div className="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden">
               {/* Window Chrome */}
               <div className="px-4 py-3 bg-dark-surface-container border-b border-dark-outline-variant flex items-center justify-between gap-4">
@@ -344,15 +368,37 @@ export function ProjectsSection() {
                 )}
               </div>
             </div>
+            )}
           </div>
         </div>
-      </article>
+      </motion.article>
 
       {/* Case Study 2: Movie Explorer & Favorites Web App */}
-      <article className="p-6 md:p-8 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant transition-colors duration-150 ease-state-change hover:border-dark-primary">
+      <motion.article
+        initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        whileHover={reduceMotion ? undefined : { y: -6, scale: 1.005 }}
+        transition={{ duration: reduceMotion ? 0 : 0.55, ease: 'easeOut' }}
+        className="p-6 md:p-8 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant transition-colors duration-150 ease-state-change hover:border-dark-primary"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Software Application Mockup: Movie Explorer UI */}
           <div className="lg:col-span-7 order-2 lg:order-1">
+            {PROJECT_PREVIEW_VIDEOS.movie ? (
+              <div className="aspect-video rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden">
+                <video
+                  src={PROJECT_PREVIEW_VIDEOS.movie}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label="Movie Explorer project preview"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ) : (
             <div className="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden">
               {/* App Top Bar */}
               <div className="px-4 py-3 bg-dark-surface-container border-b border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
@@ -486,6 +532,7 @@ export function ProjectsSection() {
                 )}
               </div>
             </div>
+            )}
           </div>
 
           <div className="lg:col-span-5 order-1 lg:order-2 flex flex-col gap-5">
@@ -566,7 +613,7 @@ export function ProjectsSection() {
             )}
           </div>
         </div>
-      </article>
+      </motion.article>
     </section>
   );
 }

@@ -70,6 +70,11 @@ export const PORTFOLIO_PROFILE = {
   whatsappUrl: 'https://wa.me/6281200000000',
 };
 
+export const PROJECT_PREVIEW_VIDEOS = {
+  ecommerce: import.meta.env.VITE_ECOMMERCE_PREVIEW_VIDEO,
+  movie: import.meta.env.VITE_MOVIE_PREVIEW_VIDEO,
+};
+
 export const NAV_LINKS = [
   { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },

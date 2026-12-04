@@ -175,6 +175,18 @@
   --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
 }
 
+.word-reveal__clip {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.word-reveal__word {
+  display: inline-block;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;

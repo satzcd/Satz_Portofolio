@@ -1,7 +1,10 @@
 import { Award, GraduationCap, Users } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { CERTIFICATIONS, PORTFOLIO_PROFILE } from '../data/portfolioData';
 
 export function CredentialsSection() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       id="about"
@@ -11,14 +14,21 @@ export function CredentialsSection() {
         <span className="font-mono text-mono-sm text-dark-primary">
           BACKGROUND &amp; CREDENTIALS
         </span>
-        <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
+        <h2 data-word-reveal className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">
           Education, Experience &amp; Training
         </h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {/* Education */}
-        <article className="h-full p-6 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-4">
+        <motion.article
+          initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          whileHover={reduceMotion ? undefined : { y: -5, scale: 1.01 }}
+          transition={{ duration: reduceMotion ? 0 : 0.5 }}
+          className="h-full p-6 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-4"
+        >
           <header className="flex items-center justify-between gap-3">
             <span className="font-mono text-mono-sm text-dark-primary">EDUCATION</span>
             <GraduationCap className="w-5 h-5 text-dark-primary shrink-0" aria-hidden="true" />
@@ -35,10 +45,17 @@ export function CredentialsSection() {
               systems, web application architecture, and enterprise information systems.
             </p>
           </div>
-        </article>
+        </motion.article>
 
         {/* Organizational Experience */}
-        <article className="h-full p-6 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-4">
+        <motion.article
+          initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          whileHover={reduceMotion ? undefined : { y: -5, scale: 1.01 }}
+          transition={{ duration: reduceMotion ? 0 : 0.5 }}
+          className="h-full p-6 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-4"
+        >
           <header className="flex items-center justify-between gap-3">
             <span className="font-mono text-mono-sm text-dark-primary">
               ORGANIZATIONAL EXPERIENCE
@@ -56,10 +73,17 @@ export function CredentialsSection() {
               </p>
             </div>
           </div>
-        </article>
+        </motion.article>
 
         {/* Certifications & Training */}
-        <article className="h-full p-6 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-4">
+        <motion.article
+          initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          whileHover={reduceMotion ? undefined : { y: -5, scale: 1.01 }}
+          transition={{ duration: reduceMotion ? 0 : 0.5 }}
+          className="h-full p-6 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-4"
+        >
           <header className="flex items-center justify-between gap-3">
             <span className="font-mono text-mono-sm text-dark-primary">
               CERTIFICATIONS &amp; TRAINING
@@ -85,7 +109,7 @@ export function CredentialsSection() {
               </li>
             ))}
           </ul>
-        </article>
+        </motion.article>
       </div>
     </section>
   );
