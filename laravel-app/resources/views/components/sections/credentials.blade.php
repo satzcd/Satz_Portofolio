@@ -3,12 +3,12 @@
 <section id="about" class="max-w-7xl mx-auto px-4 md:px-12 py-16 md:py-24 flex flex-col gap-10">
     <div class="flex flex-col gap-2 border-b border-dark-outline-variant pb-6">
         <span class="font-mono text-mono-sm text-dark-primary">BACKGROUND &amp; CREDENTIALS</span>
-        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">Education, Experience &amp; Training</h2>
+        <h2 data-word-reveal class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">Education, Experience &amp; Training</h2>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         <!-- Education -->
-        <x-ui.card variant="elevated" class="gap-4">
+        <x-ui.card variant="elevated" class="gap-4" data-motion-card>
             <header class="flex items-center justify-between gap-3">
                 <span class="font-mono text-mono-sm text-dark-primary">EDUCATION</span>
                 <span class="material-symbols-outlined text-title-lg text-dark-primary" aria-hidden="true">school</span>
@@ -34,7 +34,7 @@
         </x-ui.card>
 
         <!-- Organizational & Engineering Experience -->
-        <x-ui.card variant="elevated" class="gap-4">
+        <x-ui.card variant="elevated" class="gap-4" data-motion-card>
             <header class="flex items-center justify-between gap-3">
                 <span class="font-mono text-mono-sm text-dark-primary">ORGANIZATIONAL EXPERIENCE</span>
                 <span class="material-symbols-outlined text-title-lg text-dark-primary" aria-hidden="true">groups</span>
@@ -57,7 +57,7 @@
         </x-ui.card>
 
         <!-- Certifications & Training -->
-        <x-ui.card variant="elevated" class="gap-4">
+        <x-ui.card variant="elevated" class="gap-4" data-motion-card>
             <header class="flex items-center justify-between gap-3">
                 <span class="font-mono text-mono-sm text-dark-primary">CERTIFICATIONS &amp; TRAINING</span>
                 <span class="material-symbols-outlined text-title-lg text-dark-primary" aria-hidden="true">verified</span>

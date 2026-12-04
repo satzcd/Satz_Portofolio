@@ -73,4 +73,13 @@ class Project extends Model
 
         return Storage::disk('public')->url($this->thumbnail_path);
     }
+
+    public function getThumbnailIsVideoAttribute(): bool
+    {
+        $path = (string) $this->thumbnail_path;
+        $urlPath = parse_url($path, PHP_URL_PATH);
+        $extension = strtolower(pathinfo($urlPath ?: $path, PATHINFO_EXTENSION));
+
+        return in_array($extension, ['mp4', 'webm'], true);
+    }
 }

@@ -83,8 +83,9 @@
     </div>
 
     <div class="flex flex-col gap-1.5">
-        <label for="thumbnail" class="font-mono text-mono-sm text-dark-on-surface-variant">THUMBNAIL IMAGE (MAX 4MB)</label>
-        <input id="thumbnail" name="thumbnail" type="file" accept=".jpg,.jpeg,.png,.webp" class="font-mono text-mono-sm text-dark-on-surface-variant">
+        <label for="thumbnail" class="font-mono text-mono-sm text-dark-on-surface-variant">THUMBNAIL IMAGE OR VIDEO</label>
+        <input id="thumbnail" name="thumbnail" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4,.webm,image/jpeg,image/png,image/webp,video/mp4,video/webm" class="font-mono text-mono-sm text-dark-on-surface-variant">
+        <span class="font-mono text-mono-sm text-dark-on-surface-variant">JPG, PNG, WebP (max 4MB) or MP4/WebM video (max 20MB; muted, looping preview).</span>
     </div>
 
     <div class="flex flex-col gap-1.5">

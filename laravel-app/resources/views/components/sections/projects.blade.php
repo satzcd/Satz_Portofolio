@@ -4,7 +4,7 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-dark-outline-variant pb-6">
         <div class="flex flex-col gap-2">
             <span class="font-mono text-mono-sm text-dark-primary">SELECTED CASE STUDIES</span>
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">Production Systems &amp; Applications</h2>
+            <h2 data-word-reveal class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">Production Systems &amp; Applications</h2>
         </div>
         <p class="font-body text-body-md text-dark-on-surface-variant max-w-md text-pretty">
             Each project pairs backend service design with a clear operational interface.
@@ -15,7 +15,7 @@
         @php
             $reverseOrder = $loop->iteration % 2 === 0;
         @endphp
-        <x-ui.card variant="action" x-data="{ showArch: false }">
+        <x-ui.card variant="action" x-data="{ showArch: false }" data-motion-card>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <!-- Text Column -->
                 <div class="lg:col-span-5 flex flex-col gap-5 {{ $reverseOrder ? 'order-1 lg:order-2' : '' }}">
@@ -23,7 +23,7 @@
                         <span class="font-mono text-mono-sm text-dark-primary">
                             {{ $project->kicker ?: strtoupper('CASE STUDY '.str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT).' · '.$project->category) }}
                         </span>
-                        <h3 class="font-headline text-headline-md text-dark-on-surface">{{ $project->title }}</h3>
+                        <h3 data-word-reveal class="font-headline text-headline-md text-dark-on-surface">{{ $project->title }}</h3>
                     </header>
 
                     <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
@@ -53,6 +53,7 @@
                         @if ($project->architecture_flow)
                             <button
                                 type="button"
+                                data-motion-button
                                 @click="showArch = !showArch"
                                 x-bind:aria-expanded="showArch.toString()"
                                 class="inline-flex items-center gap-2 font-body text-label-lg text-dark-primary transition-transform duration-state-change ease-state-change hover:translate-x-1"
@@ -102,12 +103,26 @@
                 <!-- Visual / Mockup Column -->
                 <div class="lg:col-span-7 {{ $reverseOrder ? 'order-2 lg:order-1' : '' }}">
                     @if ($project->thumbnail_url)
-                        <div class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden">
-                            <img
-                                src="{{ $project->thumbnail_url }}"
-                                alt="{{ $project->title }} preview"
-                                class="w-full h-auto object-cover"
-                            >
+                        <div class="aspect-video rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden">
+                            @if ($project->thumbnail_is_video)
+                                <video
+                                    src="{{ $project->thumbnail_url }}"
+                                    autoplay
+                                    muted
+                                    loop
+                                    playsinline
+                                    preload="metadata"
+                                    aria-label="{{ $project->title }} preview"
+                                    class="w-full h-full object-cover"
+                                ></video>
+                            @else
+                                <img
+                                    src="{{ $project->thumbnail_url }}"
+                                    alt="{{ $project->title }} preview"
+                                    loading="lazy"
+                                    class="w-full h-full object-cover"
+                                >
+                            @endif
                         </div>
                     @elseif ($project->mockup_type === 'ecommerce')
                         <x-project-mockup-ecommerce />

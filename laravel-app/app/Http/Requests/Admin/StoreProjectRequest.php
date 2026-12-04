@@ -14,6 +14,8 @@ class StoreProjectRequest extends FormRequest
 
     public function rules(): array
     {
+        $thumbnailMime = $this->file('thumbnail')?->getMimeType();
+
         return [
             'title' => ['required', 'string', 'max:160'],
             'slug' => ['nullable', 'string', 'max:180', Rule::unique('projects', 'slug')],
@@ -30,7 +32,17 @@ class StoreProjectRequest extends FormRequest
             'sort_order' => ['required', 'integer', 'min:0', 'max:9999'],
             'skills' => ['nullable', 'array'],
             'skills.*' => ['integer', 'exists:skills,id'],
-            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'thumbnail' => [
+                'nullable',
+                'file',
+                'mimes:jpg,jpeg,png,webp,mp4,webm',
+                'mimetypes:image/jpeg,image/png,image/webp,video/mp4,video/webm',
+                Rule::when(
+                    in_array($thumbnailMime, ['video/mp4', 'video/webm'], true),
+                    ['max:20480'],
+                    ['max:4096']
+                ),
+            ],
             'gallery' => ['nullable', 'array', 'max:6'],
             'gallery.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ];

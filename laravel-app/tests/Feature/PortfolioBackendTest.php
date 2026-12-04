@@ -113,4 +113,41 @@ class PortfolioBackendTest extends TestCase
         $this->actingAs($admin)->patch(route('admin.messages.read', $message))->assertRedirect();
         $this->assertTrue($message->fresh()->is_read);
     }
+
+    public function test_admin_can_upload_a_video_project_thumbnail(): void
+    {
+        Storage::fake('public');
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)->post(route('admin.projects.store'), [
+            'title' => 'Video Preview Project',
+            'category' => 'Web Application',
+            'summary' => 'A project with a video preview thumbnail.',
+            'sort_order' => 1,
+            'is_featured' => true,
+            'thumbnail' => UploadedFile::fake()->create('project-preview.mp4', 512, 'video/mp4'),
+        ])->assertRedirect(route('admin.projects.index'));
+
+        $project = Project::query()->where('slug', 'video-preview-project')->firstOrFail();
+
+        Storage::disk('public')->assertExists($project->thumbnail_path);
+        $this->assertTrue($project->thumbnail_is_video);
+        $this->get(route('portfolio.home'))
+            ->assertOk()
+            ->assertSee('<video', false)
+            ->assertSee($project->thumbnail_url, false);
+    }
+
+    public function test_admin_cannot_upload_an_image_thumbnail_larger_than_four_megabytes(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)->post(route('admin.projects.store'), [
+            'title' => 'Oversized Image Project',
+            'category' => 'Web Application',
+            'summary' => 'A project with an oversized image thumbnail.',
+            'sort_order' => 1,
+            'thumbnail' => UploadedFile::fake()->create('oversized.jpg', 5120, 'image/jpeg'),
+        ])->assertSessionHasErrors('thumbnail');
+    }
 }

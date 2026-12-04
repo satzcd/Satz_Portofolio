@@ -9,7 +9,7 @@
                 </x-ui.badge>
             </div>
 
-            <h1 class="font-headline text-display-xl-mobile md:text-display-xl text-dark-on-surface text-balance">
+            <h1 data-word-reveal class="font-headline text-display-xl-mobile md:text-display-xl text-dark-on-surface text-balance">
                 {{ $profile?->headline ?? 'Building Scalable Applications and Meaningful Digital Experiences.' }}
             </h1>
 
@@ -18,12 +18,12 @@
             </p>
 
             <div class="flex flex-wrap items-center gap-4 pt-2">
-                <x-ui.button variant="primary" href="#work">
+                <x-ui.button variant="primary" href="#work" data-motion-button>
                     <span>View Projects</span>
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                 </x-ui.button>
 
-                <x-ui.button variant="with-icon" type="button" @click="$dispatch('open-cv-modal')">
+                <x-ui.button variant="with-icon" type="button" x-data data-motion-button @click="$dispatch('open-cv-modal')">
                     <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">download</span>
                     <span>Download CV</span>
                 </x-ui.button>

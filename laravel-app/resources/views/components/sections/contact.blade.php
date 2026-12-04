@@ -14,12 +14,12 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-6 flex flex-col gap-4">
                     <span class="font-mono text-mono-sm text-dark-primary">COLLABORATION</span>
-                    <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">Let’s build reliable software together.</h2>
+                    <h2 data-word-reveal class="font-headline text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">Let’s build reliable software together.</h2>
                     <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty max-w-prose">
                         Available for backend engineering roles, API integration contracts, and full-stack web product collaborations.
                     </p>
                     <div class="pt-2 flex flex-wrap items-center gap-3">
-                        <x-ui.button variant="primary" type="button" @click="showForm = !showForm" x-bind:aria-expanded="showForm.toString()">
+                        <x-ui.button variant="primary" type="button" data-motion-button @click="showForm = !showForm" x-bind:aria-expanded="showForm.toString()">
                             <span x-text="showForm ? 'Close Message Form' : 'Start a Conversation'">Start a Conversation</span>
                             <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
                         </x-ui.button>
@@ -27,7 +27,7 @@
                 </div>
 
                 <div class="lg:col-span-6 flex flex-col gap-4">
-                    <x-ui.card variant="interactive" href="mailto:{{ $profile?->email ?? 'satria.armanda@dev.id' }}">
+                    <x-ui.card variant="interactive" href="mailto:{{ $profile?->email ?? 'satria.armanda@dev.id' }}" data-motion-card>
                         <div class="flex flex-col gap-1">
                             <h3 class="font-body text-title-md text-dark-on-surface">Email</h3>
                             <p class="font-mono text-mono-sm text-dark-on-surface-variant">{{ $profile?->email ?? 'satria.armanda@dev.id' }}</p>
@@ -36,7 +36,7 @@
                     </x-ui.card>
 
                     @if ($profile?->github_url)
-                        <x-ui.card variant="interactive" href="{{ $profile->github_url }}" target="_blank" rel="noopener noreferrer">
+                        <x-ui.card variant="interactive" href="{{ $profile->github_url }}" target="_blank" rel="noopener noreferrer" data-motion-card>
                             <div class="flex flex-col gap-1">
                                 <h3 class="font-body text-title-md text-dark-on-surface">GitHub</h3>
                                 <p class="font-mono text-mono-sm text-dark-on-surface-variant">{{ $profile->github_display }}</p>
@@ -46,7 +46,7 @@
                     @endif
 
                     @if ($profile?->whatsapp_number)
-                        <x-ui.card variant="interactive" href="{{ $profile->whatsapp_url }}" target="_blank" rel="noopener noreferrer">
+                        <x-ui.card variant="interactive" href="{{ $profile->whatsapp_url }}" target="_blank" rel="noopener noreferrer" data-motion-card>
                             <div class="flex flex-col gap-1">
                                 <h3 class="font-body text-title-md text-dark-on-surface">WhatsApp</h3>
                                 <p class="font-mono text-mono-sm text-dark-on-surface-variant">{{ $profile->whatsapp_number }}</p>

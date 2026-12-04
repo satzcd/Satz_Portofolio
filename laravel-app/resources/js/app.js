@@ -1,4 +1,6 @@
 import Alpine from 'alpinejs';
+import 'lenis/dist/lenis.css';
+import { initializeScrollEffects } from './scrollEffects';
 
 window.Alpine = Alpine;
 
@@ -41,3 +43,4 @@ Alpine.data('cineVaultExplorer', () => ({
 }));
 
 Alpine.start();
+initializeScrollEffects();

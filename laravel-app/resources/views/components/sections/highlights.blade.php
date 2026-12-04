@@ -22,7 +22,7 @@
     <div class="max-w-7xl mx-auto px-4 md:px-12 py-10">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             @foreach ($highlights as $highlight)
-                <x-ui.card variant="elevated">
+                <x-ui.card variant="elevated" data-motion-card>
                     <header class="flex items-center justify-between gap-3">
                         <h2 class="font-body text-title-lg text-dark-on-surface">{{ $highlight['title'] }}</h2>
                         <span class="material-symbols-outlined text-title-lg text-dark-primary" aria-hidden="true">{{ $highlight['icon'] }}</span>
